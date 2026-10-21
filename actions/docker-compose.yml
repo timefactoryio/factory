@@ -5,7 +5,7 @@ services:
         environment:
             ORG_URL: https://github.com/timefactoryio
             ORG_NAME: timefactoryio
-            RUNNER_NAME: runner
+            RUNNER_NAME: actions
             RUNNER_TOKEN: ${RUNNER_TOKEN}
             RUNNER_WORKDIR: /runner/tmp/runner/work
             CONFIGURED_ACTIONS_RUNNER_FILES_DIR: /runner

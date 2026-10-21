@@ -1,18 +1,20 @@
 services:
   origin:
-    image: timefactory/origin
+    image: timefactory/origin:dev
     container_name: origin
     restart: always
     pull_policy: always
     networks:
       - timefactory
+    volumes:
+      - ./slides:/slides
     environment:
       - ORIGIN=timefactory.io
       - CIRCUIT=origin.timefactory.io
       - TITLE=the perpetual motion machine
       - LOGO=https://zero.s3.timefactory.io/timefactory.svg
       - TEXT=https://raw.githubusercontent.com/timefactoryio/pathless/refs/heads/main/mechanics.md
-      - SLIDES=https://zero.s3.timefactory.io/slides
+      - SLIDES=/slides
     labels:
       - traefik.enable=true
       - traefik.http.routers.origin.service=origin
