@@ -1,28 +1,30 @@
 services:
-    postgres:
-        container_name: postgres
-        image: postgres:alpine
-        shm_size: 4g
-        volumes:
-            - postgres:/var/lib/postgresql
-            - ./postgres.conf:/etc/postgresql/postgres.conf
-        networks:
-            - timefactory
-        ports:
-            - "127.0.0.1:5432:5432"
-        environment:
-            POSTGRES_USER: postgres
-            POSTGRES_PASSWORD: ${PASSWORD}
-            POSTGRES_HOST: postgres
-            POSTGRES_PORT: 5432
-        command: ["postgres", "-c", "config_file=/etc/postgresql/postgres.conf"]
-        restart: unless-stopped
-        pull_policy: always
+  postgres:
+    container_name: postgres
+    image: postgres:19-alpine
+    shm_size: 4g
+    volumes:
+      - pg:/var/lib/postgresql
+      - ./postgres.conf:/etc/postgresql/postgres.conf
+    networks:
+      - timefactory
+    ports:
+      - "127.0.0.1:5432:5432"
+      - "${TAILSCALE_IP:-100.71.56.97}:5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PASSWORD}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: 5432
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgres.conf"]
+    restart: unless-stopped
+    pull_policy: always
 
 networks:
-    timefactory:
-        external: true
+  timefactory:
+    external: true
 
 volumes:
-    postgres:
-        external: true
+  pg:
+    external: true
+

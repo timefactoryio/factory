@@ -18,12 +18,13 @@ experimental:
   plugins:
     traefik-oidc-auth:
       moduleName: "github.com/sevensolutions/traefik-oidc-auth"
-      version: "v0.18.0"
+      version: "v0.25.1"
 
 entryPoints:
   web:
     address: :80
     http:
+      aliasHeadersStrategy: delete
       redirections:
         entryPoint:
           to: websecure
@@ -35,8 +36,9 @@ entryPoints:
     http3:
       advertisedPort: 443
     http:
+      aliasHeadersStrategy: delete
       middlewares:
-      - secure-headers@file
+        - secure-headers@file
       encodedCharacters:
         allowEncodedSlash: false
         allowEncodedBackSlash: false
@@ -67,8 +69,8 @@ certificatesResolvers:
       dnsChallenge:
         provider: cloudflare
         resolvers:
-        - "1.1.1.1:53"
-        - "1.0.0.1:53"
+          - "1.1.1.1:53"
+          - "1.0.0.1:53"
 
 tls:
   options:

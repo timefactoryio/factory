@@ -1,0 +1,27 @@
+services:
+  tailscale:
+    image: tailscale/tailscale:stable
+    restart: unless-stopped
+    container_name: ts_pathless
+    environment:
+      TS_HOSTNAME: pathless
+      TS_AUTHKEY: "${TS_AUTHKEY:-}"
+      TS_AUTH_ONCE: "true"
+      TS_STATE_DIR: /var/lib/tailscale
+      TS_USERSPACE: "true"
+      TS_SERVE_CONFIG: /config/serve.json
+    volumes:
+      - tailscale:/var/lib/tailscale
+      - ./tailscale:/config:ro
+
+  pathless:
+    image: timefactory/pathless:dev
+    container_name: pathless
+    restart: unless-stopped
+    pull_policy: always
+    network_mode: "service:tailscale"
+    environment:
+      FX: https://zk.trex-kardashev.ts.net
+
+volumes:
+  tailscale:
